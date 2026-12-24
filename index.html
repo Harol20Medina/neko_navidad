@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi Neko Renegona ✨🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Multi-layer Snow, Stars & Sparkle Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Night Sky, Christmas Tree Background & Bokeh -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="bg-christmas-scene"></div>
+    <div class="stars-layer"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- Twinkling Fairy Lights Garland -->
+  <header class="fairy-lights" aria-hidden="true" id="fairy-lights"></header>
+
+  <!-- Top Controls -->
+  <div class="top-controls">
+    <button id="sound-toggle" class="ctrl-btn" type="button" aria-label="Activar o silenciar sonido"
+      title="Sonido navideño">
+      <span class="ctrl-icon" id="sound-icon">🔊</span>
+      <span class="ctrl-label">Música</span>
+    </button>
+    <button id="reset-btn" class="ctrl-btn hidden" type="button" aria-label="Cerrar regalo"
+      title="Volver a cerrar el regalo">
+      <span class="ctrl-icon">🎁</span>
+      <span class="ctrl-label">Cerrar regalo</span>
+    </button>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="stage" id="stage">
+    <!-- Title Prompt -->
+    <div class="hero-header" id="hero-header">
+      <span class="hero-badge">✨ Nochebuena 2026 · Para ti ✨</span>
+      <h1 class="hero-title">Un Regalo Especial de Navidad</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Haz clic en el regalo para abrir tu sorpresa</p>
+    </div>
+
+    <!-- Interactive Trio: Left Card + Center 3D Gift + Right Photo -->
+    <div class="gift-scene" id="gift-scene">
+
+      <!-- LEFT SIDE: Christmas Card -->
+      <section class="keepsake card-keepsake" id="card-keepsake" aria-label="Tarjeta de Navidad">
+        <div class="christmas-card">
+          <div class="card-foil-border">
+            <!-- Gold Foil Corner Flourishes -->
+            <span class="corner-flourish tl" aria-hidden="true">✦</span>
+            <span class="corner-flourish tr" aria-hidden="true">✦</span>
+            <span class="corner-flourish bl" aria-hidden="true">✦</span>
+            <span class="corner-flourish br" aria-hidden="true">✦</span>
+
+            <!-- Festive Holly, Pine & Golden Star SVG -->
+            <div class="card-ornament" aria-hidden="true">
+              <svg viewBox="0 0 140 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M70 4L72.5 10.5L79 11L74 15.5L75.5 22L70 18.5L64.5 22L66 15.5L61 11L67.5 10.5L70 4Z"
+                  fill="#d4a338" />
+                <path d="M70 30C55 22 40 24 30 32C40 37 55 37 70 30Z" fill="#1b4d3e" />
+                <path d="M70 30C85 22 100 24 110 32C100 37 85 37 70 30Z" fill="#1b4d3e" />
+                <path d="M70 30C58 17 48 14 38 17C46 24 58 28 70 30Z" fill="#276752" />
+                <path d="M70 30C82 17 92 14 102 17C94 24 82 28 70 30Z" fill="#276752" />
+                <circle cx="70" cy="30" r="5" fill="#b91c1c" />
+                <circle cx="63.5" cy="33.5" r="3.8" fill="#dc2626" />
+                <circle cx="76.5" cy="33.5" r="3.8" fill="#dc2626" />
+                <circle cx="68.5" cy="28.2" r="1.4" fill="#fca5a5" />
+                <path d="M10 30H24M116 30H130" stroke="#d4a338" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="card-ribbon-tag">Para neko renegona 🐾</div>
+            <h2 class="card-title">¡Feliz Navidad!</h2>
+
+            <div class="card-divider" aria-hidden="true">
+              <span></span><i>❄</i><span></span>
+            </div>
+
+            <p class="card-message" id="card-message" contenteditable="true" spellcheck="false"
+              title="Haz clic para personalizar el mensaje">
+              Aunque a veces seas una renegona, eres una persona increíble que ilumina los días con su forma única de
+              ser. Que esta Navidad te regale paz en el corazón, sonrisas sinceras y mucha luz para cumplir cada meta
+              que te propongas. ¡Que nunca te falten motivos para brillar y ser feliz!
+            </p>
+
+            <div class="card-footer">
+              <div class="card-signature">
+                <span class="sig-label">Con los mejores deseos</span>
+                <span class="sig-name" contenteditable="true" spellcheck="false">¡Muy Feliz Navidad! ✨</span>
+              </div>
+              <div class="wax-seal" aria-hidden="true" title="Sello Navideño">
+                <span>❄</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER: 3D Interactive Gift Box -->
+      <div class="gift-wrapper" id="gift-wrapper" role="button" tabindex="0" aria-label="Abrir regalo de Navidad">
+        <div class="gift-shadow"></div>
+        <div class="gift-glow"></div>
+
+        <div class="gift-box">
+          <!-- Lid (top + bow) -->
+          <div class="gift-lid">
+            <div class="lid-face lid-top">
+              <div class="ribbon-h"></div>
+              <div class="ribbon-v"></div>
+            </div>
+            <div class="lid-face lid-front">
+              <div class="ribbon-v"></div>
+            </div>
+            <div class="lid-face lid-back">
+              <div class="ribbon-v"></div>
+            </div>
+            <div class="lid-face lid-left">
+              <div class="ribbon-h"></div>
+            </div>
+            <div class="lid-face lid-right">
+              <div class="ribbon-h"></div>
+            </div>
+
+            <!-- Sculpted Golden Bow -->
+            <div class="bow" aria-hidden="true">
+              <div class="bow-loop bow-left"></div>
+              <div class="bow-loop bow-right"></div>
+              <div class="bow-loop bow-back-left"></div>
+              <div class="bow-loop bow-back-right"></div>
+              <div class="bow-tail tail-left"></div>
+              <div class="bow-tail tail-right"></div>
+              <div class="bow-knot"></div>
+            </div>
+          </div>
+
+          <!-- Base -->
+          <div class="gift-base">
+            <div class="box-face box-front">
+              <div class="ribbon-v"></div>
+            </div>
+            <div class="box-face box-back">
+              <div class="ribbon-v"></div>
+            </div>
+            <div class="box-face box-left">
+              <div class="ribbon-h"></div>
+            </div>
+            <div class="box-face box-right">
+              <div class="ribbon-h"></div>
+            </div>
+            <div class="box-face box-bottom"></div>
+            <div class="box-interior"></div>
+          </div>
+        </div>
+
+        <div class="click-hint" id="click-hint">
+          <span class="pulse-dot"></span>
+          <span>Toca para abrir</span>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: Christmas Photo Frame -->
+      <section class="keepsake photo-keepsake" id="photo-keepsake" aria-label="Foto de Navidad">
+        <div class="photo-frame">
+          <div class="frame-pin" aria-hidden="true">⭐</div>
+          <div class="frame-holly" aria-hidden="true">🎄</div>
+
+          <div class="photo-mat">
+            <img id="christmas-photo" src="assets/neko-renegona.jpg" alt="Feliz Navidad Neko Renegona" />
+            <div class="photo-shine" aria-hidden="true"></div>
+          </div>
+
+          <div class="photo-caption-wrap">
+            <p class="photo-caption" contenteditable="true" spellcheck="false" title="Haz clic para editar el título">
+              ¡Feliz Navidad, neko renegona! 🎄✨
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Ground snow reflection -->
+  <div class="snow-ground" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
