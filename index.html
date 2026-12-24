@@ -27,7 +27,12 @@
   </div>
 
   <!-- Twinkling Fairy Lights Garland -->
-  <header class="fairy-lights" aria-hidden="true" id="fairy-lights"></header>
+  <header class="fairy-lights" aria-hidden="true" id="fairy-lights">
+    <svg class="lights-wire" viewBox="0 0 1200 44" preserveAspectRatio="none" fill="none">
+      <path d="M0 8 Q 150 34 300 10 T 600 10 T 900 10 T 1200 8" stroke="rgba(254, 240, 138, 0.35)" stroke-width="2" />
+    </svg>
+    <div class="lights-bulbs" id="lights-bulbs"></div>
+  </header>
 
   <!-- Top Controls -->
   <div class="top-controls">
@@ -45,8 +50,8 @@
   <main class="stage" id="stage">
     <!-- Title Prompt -->
     <div class="hero-header" id="hero-header">
-      <span class="hero-badge">✦ Nochebuena 2026 · Edición Especial ✦</span>
-      <h1 class="hero-title">Un Regalo Especial de Navidad</h1>
+      <span class="hero-badge">✦ Feliz Navidad ✦</span>
+      <h1 class="hero-title">Un Regalo Especial para Ti</h1>
       <p class="hero-subtitle" id="hero-subtitle">Haz clic en la caja para descubrir lo que hay dentro</p>
     </div>
 
@@ -152,7 +157,10 @@
 
           <!-- Base -->
           <div class="gift-base">
-            <div class="box-face box-front"><div class="ribbon-v"></div></div>
+            <div class="box-face box-front">
+              <div class="ribbon-v"></div>
+              <div class="gift-hang-tag" aria-hidden="true">Para Neko 🐾</div>
+            </div>
             <div class="box-face box-back"><div class="ribbon-v"></div></div>
             <div class="box-face box-left"><div class="ribbon-h"></div></div>
             <div class="box-face box-right"><div class="ribbon-h"></div></div>
@@ -188,7 +196,6 @@
             <p class="photo-caption" contenteditable="true" spellcheck="false" title="Haz clic para editar el título">
               ¡Feliz Navidad, neko renegona! 🎄✨
             </p>
-            <span class="photo-subnote">Edición Navideña · 2026</span>
           </div>
         </div>
       </section>

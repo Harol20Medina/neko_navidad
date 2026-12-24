@@ -6,7 +6,7 @@
   const soundToggle = document.getElementById('sound-toggle');
   const soundIcon = document.getElementById('sound-icon');
   const heroSubtitle = document.getElementById('hero-subtitle');
-  const fairyLightsEl = document.getElementById('fairy-lights');
+  const fairyLightsEl = document.getElementById('lights-bulbs');
   const snowCanvas = document.getElementById('snow-canvas');
   const ctx = snowCanvas.getContext('2d');
 

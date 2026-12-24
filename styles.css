@@ -142,32 +142,39 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 48px;
+  height: 52px;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.lights-wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 44px;
+}
+
+.lights-bulbs {
+  position: relative;
+  height: 100%;
   display: flex;
   justify-content: space-around;
   align-items: flex-start;
-  pointer-events: none;
-  z-index: 30;
-  padding: 0 10px;
-}
-
-.fairy-lights::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.35), transparent);
+  padding: 0 14px;
 }
 
 .bulb {
   position: relative;
   width: 11px;
   height: 17px;
-  margin-top: 8px;
+  margin-top: 12px;
   border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
   animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.bulb:nth-child(even) {
+  margin-top: 18px;
 }
 
 .bulb::before {
@@ -354,7 +361,7 @@ body {
 
 .stage.is-open .gift-wrapper {
   animation: none;
-  transform: translateY(96px) scale(0.78);
+  transform: translateY(115px) scale(0.72);
   cursor: default;
 }
 
@@ -514,9 +521,25 @@ body {
   transition: transform 0.95s var(--ease-spring), opacity 0.6s ease;
 }
 
+.gift-hang-tag {
+  position: absolute;
+  right: 14px;
+  top: 22px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #fffdf7, #f3e4ca);
+  border: 1px solid #d4a338;
+  color: #7f1d1d;
+  font-family: 'Dancing Script', cursive;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transform: rotate(8deg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
 .stage.is-open .gift-lid {
-  transform: translateY(-122px) translateZ(-72px) rotateX(122deg) scale(0.94);
-  opacity: 0.18;
+  transform: translateY(-145px) translateZ(-70px) rotateX(118deg) scale(0.88);
+  opacity: 0;
 }
 
 .lid-face {
@@ -681,11 +704,11 @@ body {
 }
 
 .stage.is-open .card-keepsake {
-  transform: translate(calc(-50% - 342px), -54%) scale(1) rotate(-2deg);
+  transform: translate(calc(-50% - clamp(265px, 26vw, 375px)), -54%) scale(1) rotate(-2deg);
 }
 
 .stage.is-open .photo-keepsake {
-  transform: translate(calc(-50% + 342px), -52%) scale(1) rotate(2.5deg);
+  transform: translate(calc(-50% + clamp(265px, 26vw, 375px)), -52%) scale(1) rotate(2.5deg);
 }
 
 /* =========================================================
@@ -926,7 +949,7 @@ body {
 .photo-mat {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   border-radius: 10px;
   overflow: hidden;
   border: 2px solid #cfa034;
@@ -938,6 +961,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
